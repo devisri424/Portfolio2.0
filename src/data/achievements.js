@@ -1,3 +1,8 @@
+
+import eonverseImage from '../assets/achievements/eonverse.jpg';
+import letscodeImage from '../assets/achievements/letscode.jpg';
+import tnwiseImage from '../assets/achievements/tnwise.jpg';
+
 export const achievements = [
   {
     index: '01',
@@ -6,7 +11,7 @@ export const achievements = [
     date: 'April 2025',
     result: '2nd Runner Up',
     link: '',
-    image: '/src/assets/achievements/eonverse.jpg',
+    image: eonverseImage,
   },
   {
     index: '02',
@@ -15,7 +20,7 @@ export const achievements = [
     date: 'March 2026',
     result: 'Earned Certificate of Participation',
     link: '',
-    image: '/src/assets/achievements/tnwise.jpg',
+    image: tnwiseImage,
   },
   {
     index: '03',
@@ -24,6 +29,6 @@ export const achievements = [
     date: 'November 2025',
     result: 'Achieved Rank 105',
     link: '',
-    image: '/src/assets/achievements/letscode.jpg',
+    image: letscodeImage,
   },
 ];
