@@ -195,3 +195,37 @@
     top: 0;
   }
 }
+
+
+/* Mobile Hero Fix */
+@media (max-width: 768px) {
+  .hero {
+    position: relative;
+    top: auto;
+    min-height: 100svh;
+    height: auto;
+    overflow: visible;
+    padding: 7rem 1.25rem 5rem;
+    align-items: flex-start;
+  }
+
+  .hero__inner {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .hero__text {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero__portrait {
+    width: min(280px, 75vw);
+    justify-self: center;
+  }
+
+  .hero__scroll-cue {
+    bottom: 1rem;
+  }
+}
