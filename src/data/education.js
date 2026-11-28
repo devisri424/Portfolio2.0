@@ -9,7 +9,7 @@ export const education = [
   {
     period: 'Ongoing',
     degree: 'Continuous Learning',
-    institution: 'Coursera, Kaggle, LeetCode, hackathons & open-source.',
+    institution: 'Online Courses, Coding Practice & Project Development',
     tags: [],
     current: true,
   },
