@@ -1,0 +1,310 @@
+/* ---------- section hooks ---------- */
+#projects {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* space sits behind everything in the section */
+.pspace {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Empty layout boxes let clicks through to the ships behind them.
+   Cards, links and buttons stay fully clickable. */
+:where(#projects *:not(.pspace):not(.pspace *)) {
+  pointer-events: none;
+}
+#projects a,
+#projects button,
+#projects .project-card,
+#projects .project-card * {
+  pointer-events: auto;
+}
+#projects .project-card__bg {
+  pointer-events: none;
+}
+
+/* Darker card background so text stays readable over the ships.
+   Delete this rule to keep your original look. */
+#projects .project-card {
+  background: rgba(12, 12, 12, 0.9);
+}
+
+/* ---------- layers ---------- */
+.pspace__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -160px;
+  bottom: -160px;
+  will-change: transform;
+}
+
+.pspace__drift {
+  position: absolute;
+  inset: 0 -50px;
+}
+.pspace__drift--far { animation: pspace-drift-far 70s ease-in-out infinite alternate; }
+.pspace__drift--near { animation: pspace-drift-near 42s ease-in-out infinite alternate; }
+
+@keyframes pspace-drift-far {
+  to { transform: translate3d(-16px, 8px, 0); }
+}
+@keyframes pspace-drift-near {
+  to { transform: translate3d(-36px, 14px, 0); }
+}
+
+/* very faint cosmic dust */
+.pspace__dust {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(1px 1px at 72% 62%, rgba(255, 255, 255, 0.16), transparent),
+    radial-gradient(1.5px 1.5px at 44% 84%, rgba(255, 255, 255, 0.14), transparent);
+  background-size: 320px 320px, 480px 480px, 600px 600px;
+  animation: pspace-dust 110s linear infinite;
+}
+@keyframes pspace-dust {
+  to { background-position: 320px 320px, -480px 480px, 600px -600px; }
+}
+
+/* ---------- faint planets ---------- */
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.02) 55%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  animation: planet-float 44s ease-in-out infinite alternate;
+}
+.planet--a { width: clamp(90px, 14vw, 190px); left: 6%; top: 24%; }
+.planet--b {
+  width: clamp(46px, 6vw, 84px);
+  right: 9%;
+  top: 46%;
+  border-color: rgba(95, 212, 164, 0.09);
+  animation-duration: 36s;
+}
+.planet--c { width: clamp(120px, 18vw, 240px); right: -3%; top: 76%; animation-duration: 52s; }
+.planet--c::after {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: 42%;
+  height: 16%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+@keyframes planet-float {
+  to { transform: translate3d(14px, -18px, 0); }
+}
+
+/* keep the planets from dominating small screens */
+@media (max-width: 700px) {
+  .planet--a { width: 90px; left: -2%; }
+  .planet--c { width: 120px; }
+  .pspace__dust { opacity: 0.6; }
+}
+
+/* ---------- spaceships ---------- */
+.pspace__ships {
+  position: absolute;
+  inset: 0;
+}
+
+.ship {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ship__hit {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ship__tilt,
+.ship__flip {
+  display: block;
+}
+
+.shipart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* alien skin tones */
+.shipart--mint   { --skin: #a9e0c8; --skin-edge: #6cb897; }
+.shipart--silver { --skin: #d3dcda; --skin-edge: #98a8a4; }
+.shipart--green  { --skin: #a4dfb4; --skin-edge: #69b57f; }
+
+/* engine */
+.ship__engine {
+  opacity: 0.72;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: engine-pulse 1.3s ease-in-out infinite alternate;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+@keyframes engine-pulse {
+  from { transform: scaleY(0.9); }
+  to   { transform: scaleY(1.12); }
+}
+.ship__hit:hover .ship__engine {
+  opacity: 1;
+  filter: brightness(1.45);
+}
+
+/* rim lights */
+.ship__light {
+  fill: #8fe9c0;
+  animation: ship-light 2.2s ease-in-out infinite;
+}
+@keyframes ship-light {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+/* cockpit outline glow on hover */
+.dome__glow {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 0 3px rgba(143, 233, 192, 0.9));
+}
+.ship__hit:hover .dome__glow {
+  opacity: 0.9;
+}
+
+/* ---------- alien ---------- */
+.alien {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: alien-bob 5.5s ease-in-out infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+@keyframes alien-bob {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50%      { transform: rotate(3deg) translateY(-1px); }
+}
+.ship__hit:hover .alien {
+  animation-duration: 1.4s;
+}
+
+.alien__head {
+  fill: var(--skin);
+  stroke: var(--skin-edge);
+  stroke-width: 0.8;
+}
+.alien__line {
+  fill: none;
+  stroke: var(--skin-edge);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.alien__bulb {
+  fill: var(--skin);
+  stroke: var(--skin-edge);
+  stroke-width: 0.6;
+}
+.alien__eye {
+  fill: #07120e;
+  stroke: rgba(143, 233, 192, 0.55);
+  stroke-width: 0.8;
+}
+.alien__shine {
+  fill: #fff;
+  opacity: 0.95;
+}
+.alien__shine--s {
+  opacity: 0.6;
+}
+
+/* eyelids: close and reopen, each ship on its own rhythm */
+.alien__lid {
+  fill: var(--skin);
+  stroke: var(--skin-edge);
+  stroke-width: 0.8;
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: scaleY(0.02);
+  opacity: 0;
+  animation: alien-blink var(--blink, 4s) ease-in-out infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+@keyframes alien-blink {
+  0%, 87%, 100% { transform: scaleY(0.02); opacity: 0; }
+  88%           { opacity: 1; }
+  91%, 94%      { transform: scaleY(1); opacity: 1; }
+  97%           { transform: scaleY(0.02); opacity: 1; }
+  98%           { opacity: 0; }
+}
+
+/* mouth: small neutral line, smile on hover */
+.alien__mouth {
+  fill: none;
+  stroke: #17352b;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.alien__mouth--happy { opacity: 0; }
+.ship__hit:hover .alien__mouth--idle { opacity: 0; }
+.ship__hit:hover .alien__mouth--happy { opacity: 1; }
+
+/* ---------- click message ---------- */
+.ship__msgwrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.ship__msg {
+  white-space: nowrap;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-on-dark, rgba(255, 255, 255, 0.14));
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.78);
+  color: var(--bone, #f4f1e8);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pspace__drift--far,
+  .pspace__drift--near,
+  .pspace__dust,
+  .planet,
+  .ship__engine,
+  .ship__light,
+  .alien {
+    animation: none;
+  }
+  .alien__lid {
+    animation: none;
+    opacity: 0;
+  }
+}

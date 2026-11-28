@@ -1,0 +1,45 @@
+/* .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.intro__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.intro__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro__svg line,
+.intro__svg circle,
+.intro__svg rect {
+  stroke: var(--pewter-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__frame {
+    animation: none;
+  }
+} */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.intro__frame {
+  position: absolute;
+  inset: 0;
+}

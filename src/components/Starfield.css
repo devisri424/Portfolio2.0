@@ -1,0 +1,55 @@
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft twinkling stars */
+.starfield__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--bone);
+  opacity: 0;
+  animation: star-twinkle ease-in-out infinite alternate;
+}
+
+@keyframes star-twinkle {
+  from { opacity: 0.05; }
+  to   { opacity: var(--peak, 0.6); }
+}
+
+/* Calm shooting stars (hero): slow, looping */
+.starfield__streak {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bone));
+  opacity: 0;
+  transform: rotate(32deg) translateX(0);
+  animation: star-shoot ease-in-out infinite;
+}
+
+@keyframes star-shoot {
+  0%   { opacity: 0;   transform: rotate(32deg) translateX(0); }
+  8%   { opacity: 0.8; }
+  30%  { opacity: 0;   transform: rotate(32deg) translateX(380px); }
+  100% { opacity: 0;   transform: rotate(32deg) translateX(380px); }
+}
+
+/* Burst shooting stars (intro): many at once, play one time */
+.starfield__streak--burst {
+  animation: star-burst cubic-bezier(0.22, 0.6, 0.3, 1) 1 both;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+@keyframes star-burst {
+  0%   { opacity: 0;   transform: rotate(32deg) translateX(0); }
+  12%  { opacity: 0.95; }
+  100% { opacity: 0;   transform: rotate(32deg) translateX(var(--travel, 700px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield__streak { display: none; }
+  .starfield__dot { animation: none; opacity: 0.4; }
+}
